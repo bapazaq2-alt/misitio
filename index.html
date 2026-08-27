@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafío 1 · Del relato a una experiencia audiovisual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night: #161320;
+    --night-2: #1e1a2c;
+    --card: #241f34;
+    --card-line: #362e4d;
+    --cream: #f1e9d8;
+    --cream-dim: #b9ae9c;
+    --terracotta: #b5432f;
+    --terracotta-soft: #d9694f;
+    --gold: #d7a94a;
+    --green: #4f8067;
+    --green-soft: #6ca383;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(215,169,74,0.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(181,67,47,0.12), transparent 55%),
+      var(--night);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--cream);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  a{color:var(--gold);}
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Stars ---------- */
+  .stars{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.6;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, #ffffff55, transparent),
+      radial-gradient(1px 1px at 140px 90px, #ffffff40, transparent),
+      radial-gradient(1.5px 1.5px at 260px 40px, #ffffff35, transparent),
+      radial-gradient(1px 1px at 340px 160px, #ffffff45, transparent),
+      radial-gradient(1.5px 1.5px at 420px 60px, #ffffff30, transparent),
+      radial-gradient(1px 1px at 60px 180px, #ffffff30, transparent);
+    background-repeat:repeat;
+    background-size:480px 220px;
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    position:relative; z-index:1;
+    padding:88px 0 0 0;
+    text-align:center;
+  }
+  header.hero .eyebrow{display:block; margin-bottom:18px;}
+  header.hero h1{
+    font-size:clamp(2.1rem, 5.4vw, 3.6rem);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+  }
+  header.hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--terracotta-soft);
+  }
+  .hero-sub{
+    margin:22px auto 0;
+    max-width:520px;
+    color:var(--cream-dim);
+    font-size:0.98rem;
+  }
+  .hero-meta{
+    margin-top:26px;
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+    color:var(--cream-dim);
+  }
+  .hero-meta span{
+    border:1px solid var(--card-line);
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.02);
+  }
+
+  /* ---------- Mountain divider (signature element) ---------- */
+  .range{
+    position:relative; z-index:1;
+    margin-top:60px;
+    line-height:0;
+  }
+  .range svg{width:100%; height:auto; display:block;}
+  .lake-dot{
+    animation:glow 3.2s ease-in-out infinite;
+  }
+  @keyframes glow{
+    0%,100%{opacity:0.55;}
+    50%{opacity:1;}
+  }
+
+  /* ---------- Sections ---------- */
+  section{
+    position:relative; z-index:1;
+    padding:64px 0;
+  }
+  section.tight{padding-top:0;}
+  .section-head{margin-bottom:34px;}
+  .section-head h2{
+    font-size:1.7rem;
+    font-weight:600;
+  }
+  .section-head .eyebrow{margin-bottom:10px; display:block;}
+
+  .card{
+    background:linear-gradient(180deg, var(--card), var(--night-2));
+    border:1px solid var(--card-line);
+    border-radius:14px;
+    padding:30px 32px;
+  }
+  .card + .card{margin-top:20px;}
+
+  /* Relato */
+  .relato-card{
+    border-left:3px solid var(--terracotta);
+  }
+  .relato-card p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.08rem;
+    color:#e9ddc4;
+    margin:0 0 16px 0;
+  }
+  .relato-card p:last-of-type{margin-bottom:0;}
+  .attribution{
+    margin-top:20px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--gold);
+    letter-spacing:0.03em;
+  }
+
+  /* Pregunta guía */
+  .qa{margin-bottom:24px;}
+  .qa:last-child{margin-bottom:0;}
+  .qa .q{
+    font-weight:600;
+    color:var(--gold);
+    margin-bottom:8px;
+    font-size:1rem;
+  }
+  .qa .a{color:var(--cream-dim); font-size:0.96rem;}
+
+  /* Diagram */
+  .diagram-figure{
+    margin-top:8px;
+    border:1px solid var(--card-line);
+    border-radius:14px;
+    overflow:hidden;
+    background:#f1e9d8;
+  }
+  .diagram-figure img{width:100%; display:block;}
+  .diagram-figure figcaption{
+    padding:14px 20px;
+    background:var(--card);
+    color:var(--cream-dim);
+    font-size:0.82rem;
+    border-top:1px solid var(--card-line);
+  }
+
+  /* Storyboard timeline */
+  .timeline{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .beat{
+    display:grid;
+    grid-template-columns:88px 1fr;
+    gap:20px;
+    padding:20px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--card-line);
+    border-radius:12px;
+  }
+  .beat .t{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--green-soft);
+    padding-top:2px;
+  }
+  .beat .title{
+    font-weight:600;
+    color:var(--cream);
+    margin-bottom:6px;
+  }
+  .beat .desc{color:var(--cream-dim); font-size:0.92rem; margin-bottom:10px;}
+  .beat .tag{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.03em;
+    color:var(--night);
+    background:var(--gold);
+    padding:3px 10px;
+    border-radius:999px;
+  }
+
+  /* Video section */
+  .video-frame{
+    position:relative;
+    border-radius:18px;
+    padding:4px;
+    background:linear-gradient(135deg, var(--terracotta), var(--gold), var(--green));
+  }
+  .video-inner{
+    background:var(--night-2);
+    border-radius:15px;
+    padding:12px;
+  }
+  .video-slot{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    border-radius:10px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(215,169,74,0.10), transparent 60%),
+      #100e18;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .video-slot iframe{
+    width:100%; height:100%; border:0; position:absolute; inset:0;
+  }
+  .video-placeholder{
+    text-align:center;
+    color:var(--cream-dim);
+    padding:20px;
+  }
+  .video-placeholder .ripple{
+    width:64px; height:64px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    border:1.5px dashed var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .video-placeholder .ripple::after{
+    content:"";
+    width:0; height:0;
+    border-top:10px solid transparent;
+    border-bottom:10px solid transparent;
+    border-left:16px solid var(--gold);
+    margin-left:4px;
+  }
+  .video-placeholder .msg{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.02em;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .video-note{
+    margin-top:18px;
+    font-size:0.88rem;
+    color:var(--cream-dim);
+  }
+  .video-note code{
+    background:rgba(255,255,255,0.06);
+    padding:2px 7px;
+    border-radius:5px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    color:var(--terracotta-soft);
+  }
+
+  /* Credits */
+  .credits{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .credit-item{
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--card-line);
+    border-radius:12px;
+    padding:20px;
+  }
+  .credit-item .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--green-soft);
+    margin-bottom:8px;
+  }
+  .credit-item .value{
+    font-size:1rem;
+    color:var(--cream);
+  }
+  .tools-list{
+    grid-column:1 / -1;
+  }
+  .tools-list ul{
+    list-style:none;
+    margin:0; padding:0;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+  }
+  .tools-list li{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 14px;
+    background:rgba(255,255,255,0.015);
+    border:1px solid var(--card-line);
+    border-radius:9px;
+    font-size:0.9rem;
+  }
+  .tools-list li .name{color:var(--cream); font-weight:500;}
+  .tools-list li .use{color:var(--cream-dim); font-family:'JetBrains Mono', monospace; font-size:0.74rem; text-align:right;}
+
+  footer{
+    position:relative; z-index:1;
+    text-align:center;
+    padding:40px 0 60px;
+    color:var(--cream-dim);
+    font-size:0.8rem;
+    border-top:1px solid var(--card-line);
+    margin-top:20px;
+  }
+  footer .eyebrow{display:block; margin-bottom:6px;}
+
+  @media (max-width:640px){
+    .credits{grid-template-columns:1fr;}
+    .tools-list ul{grid-template-columns:1fr;}
+    .beat{grid-template-columns:1fr; gap:6px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Taller de Proyectos · Informática, Mención Redes</span>
+    <h1>Desafío 1<br><em>Del relato a una experiencia<br>audiovisual y digital</em></h1>
+    <p class="hero-sub">Del aviso caminado por el yatiri en el Cerro Huayna Kallami, a un paquete de datos que cruza un enlace de radio hasta el celular de un comunario.</p>
+    <div class="hero-meta">
+      <span>Universitario: Bladimir Apaza Quispe</span>
+      <span>Pucarani, La Paz</span>
+    </div>
+  </div>
+</header>
+
+<div class="range">
+  <svg viewBox="0 0 1200 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,180 0,120 180,40 340,110 520,20 680,100 860,50 1020,115 1200,60 1200,180" fill="#241f34"/>
+    <polygon points="0,180 0,145 220,70 400,130 600,50 780,120 960,75 1150,130 1200,110 1200,180" fill="#1e1a2c" opacity="0.9"/>
+    <polygon points="500,20 600,80 400,80" fill="#2e2745" stroke="#d7a94a" stroke-width="1.5"/>
+    <circle class="lake-dot" cx="500" cy="72" r="5" fill="#6ca383"/>
+  </svg>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+
+    <div class="section-head">
+      <span class="eyebrow">Contexto · Paso 1</span>
+      <h2>El relato y la pregunta guía</h2>
+    </div>
+
+    <div class="card relato-card">
+      <p>«El cerro Huayna Kallami es el más importante. En Huayna Kallami hay un laguito, tiene lago. Entonces ahí vamos en tiempo de sembradío. Cuando no llueve, nuestros yatiris van a traer agua cristalina. Las aguas son de tres clases: chhijchi uma (agua de granizo), jallu uma (agua de lluvia), juyphi uma (agua de helada). Los yatiris tienen que alzar agua cristalina, siempre jallu uma, para que llueva. Esa agua hay que regar como lluvia, por eso llueve.»</p>
+      <p>«Cuando traen juyphi uma o agua de helada y riegan con esa agua, entonces empieza a helar. Cuando es agua de granizo, digamos chhijchi uma, entonces empieza a granizar. Agua de lluvia tienen que traer y regar los sembradíos, por eso llueve; eso el cerro tiene.»</p>
+      <div class="attribution">Narrado por Emilio Kapkique, 46 años · Pucarani, mayo de 2006</div>
+    </div>
+
+    <div class="card">
+      <div class="qa">
+        <div class="q">¿Qué problema de comunicación aparece en el relato?</div>
+        <div class="a">La distancia física y el tiempo de latencia al transmitir información crítica. El yatiri debe caminar hasta el lago del cerro para leer el clima y avisar a la comunidad, lo que abre una brecha de tiempo peligrosa: si el clima cambia de golpe, el aviso no llega a tiempo para salvar los sembradíos.</div>
+      </div>
+      <div class="qa">
+        <div class="q">¿Cómo podría resolverse actualmente mediante una red?</div>
+        <div class="a">Con una red inalámbrica que conecte una estación de sensores meteorológicos (IoT) en el cerro con un centro de monitoreo en la comunidad, digitalizando el aviso del yatiri: de observación presencial a transmisión de datos en tiempo real.</div>
+      </div>
+    </div>
+
+    <figure class="diagram-figure">
+      <img src="diagrama-red.png" alt="Diagrama de red: Origen (sensor IoT) → Medio (enlace de radio + AP/router) → Destino (celulares y servidor local), con enlace de respaldo ante interferencia climática.">
+      <figcaption>Figura 1 · Origen → Medio → Destino, con ruta de respaldo (failover) ante interferencia climática.</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Guion · Paso 5 — listo</span>
+      <h2>Storyboard en cuatro escenas</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="beat">
+        <div class="t">0:00 – 0:30</div>
+        <div>
+          <div class="title">Mundo ordinario</div>
+          <div class="desc">Agricultores en el altiplano; el yatiri sube al Huayna Kallami a leer las aguas del lago.</div>
+          <span class="tag">Relato: Huayna Kallami (2006)</span>
+        </div>
+      </div>
+      <div class="beat">
+        <div class="t">0:30 – 1:00</div>
+        <div>
+          <div class="title">Cruce del umbral</div>
+          <div class="desc">Antena con panel solar en el cerro; aparece el diagrama de red sobre la imagen.</div>
+          <span class="tag">Origen → Medio → Destino</span>
+        </div>
+      </div>
+      <div class="beat">
+        <div class="t">1:00 – 1:30</div>
+        <div>
+          <div class="title">El abismo</div>
+          <div class="desc">Tormenta de granizo; el ícono de Wi-Fi parpadea en rojo mientras el enlace principal se cae.</div>
+          <span class="tag">¡Alerta! Pérdida de conexión</span>
+        </div>
+      </div>
+      <div class="beat">
+        <div class="t">1:30 – 2:00</div>
+        <div>
+          <div class="title">El regreso</div>
+          <div class="desc">El enlace de respaldo se estabiliza; la alerta llega a los celulares en la comunidad.</div>
+          <span class="tag">Transferencia exitosa · 15 MB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">El experimento audiovisual</span>
+      <h2>Mira el video</h2>
+    </div>
+
+    <div class="video-frame">
+      <div class="video-inner">
+        <div class="video-slot">
+
+          <iframe
+            src="https://www.youtube.com/embed/FYl2WP2TNvw"
+            title="Video — Desafío 1: Del relato a una experiencia audiovisual"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cierre</span>
+      <h2>Créditos</h2>
+    </div>
+
+    <div class="credits">
+      <div class="credit-item">
+        <div class="label">Universitario</div>
+        <div class="value">Bladimir Apaza Quispe</div>
+      </div>
+      <div class="credit-item">
+        <div class="label">Materia</div>
+        <div class="value">Taller de Proyectos</div>
+      </div>
+      <div class="credit-item">
+        <div class="label">Música usada</div>
+        <div class="value">Awatiñas — Altiplano</div>
+      </div>
+      <div class="credit-item">
+        <div class="label">Relato base</div>
+        <div class="value">Emilio Kapkique · Pucarani, 2006</div>
+      </div>
+
+      <div class="credit-item tools-list">
+        <div class="label">Herramientas usadas</div>
+        <ul>
+          <li><span class="name">Luma Dream Machine</span><span class="use">Generación de video</span></li>
+          <li><span class="name">ElevenLabs</span><span class="use">Generación de audio</span></li>
+          <li><span class="name">CapCut</span><span class="use">Edición de video</span></li>
+          <li><span class="name">Gemini</span><span class="use">Organización de la narrativa</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="eyebrow">Huayna Kallami → Pucarani</span>
+  Del aviso caminado a la red que protege la cosecha.
+</footer>
+
+</body>
+</html>
